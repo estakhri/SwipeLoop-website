@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title description">
+  <title id="title">SwipeLoop mark</title>
+  <description id="description">A looped arrow on a lime rounded square</description>
+  <rect width="512" height="512" rx="150" fill="#e8ff65"/>
+  <path d="M155 172h128c64 0 96 37 96 84s-32 84-96 84h-62" fill="none" stroke="#11151a" stroke-width="46" stroke-linecap="round"/>
+  <path d="m225 276-62 64 62 64" fill="none" stroke="#11151a" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

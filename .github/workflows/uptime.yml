@@ -1,0 +1,24 @@
+name: Production uptime
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check production health endpoint
+        env:
+          PRODUCTION_URL: ${{ vars.PRODUCTION_URL }}
+        run: |
+          if [ -z "$PRODUCTION_URL" ]; then
+            echo "Set the repository variable PRODUCTION_URL before enabling uptime checks."
+            exit 1
+          fi
+          curl --fail --silent --show-error --max-time 15 --retry 2 "$PRODUCTION_URL/api/health"

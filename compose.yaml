@@ -1,0 +1,25 @@
+services:
+  web:
+    build:
+      context: .
+      args:
+        DEPLOY_ENV: ${DEPLOY_ENV:-local}
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
+        NEXT_PUBLIC_ANDROID_STORE_URL: ${NEXT_PUBLIC_ANDROID_STORE_URL:-https://play.google.com/store/apps/details?id=com.swipeloop.scamswipe}
+        NEXT_PUBLIC_GA_ID: ${NEXT_PUBLIC_GA_ID:-}
+        HERO_VARIANT: ${HERO_VARIANT:-control}
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DEPLOY_ENV: ${DEPLOY_ENV:-local}
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
+    ports:
+      - "${PORT:-3000}:3000"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s

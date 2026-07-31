@@ -1,0 +1,8 @@
+import { SecureForm } from "@/components/SecureForm";
+import { createMetadata } from "@/lib/metadata";
+
+export const metadata = createMetadata({ title: "Account and data deletion request", description: "Start a secure request to delete, access or correct data associated with a SwipeLoop or ScamSwipe account.", path: "/data-deletion" });
+
+export default function DataDeletionPage() {
+  return <><section className="page-hero"><div className="container"><span className="eyebrow">Your data</span><h1>Start a secure<br />data request.</h1><p>Request deletion, access or correction without signing in. We use a separate verification step so this page never exposes whether an account exists.</p></div></section><section className="content-section"><div className="container"><div className="split-heading"><div><span className="eyebrow">What happens next</span><h2>A traceable, private process.</h2></div><ol><li>Submit the minimum contact information below.</li><li>Receive a case reference and secure verification instructions.</li><li>After verification, we search relevant systems and confirm the outcome within the period required in your location.</li></ol></div><SecureForm kind="deletion" /><div className="prose"><h2>What deletion covers</h2><p>Where applicable, deletion covers the account profile, server-side lesson progress, support-linked identifiers and other data not required for security, legal obligations or the establishment of legal claims. Local-only app data can also be removed by clearing app storage or uninstalling the app.</p><p>We do not ask for passwords in this form. We may request limited additional verification through a secure reply. A generic confirmation is sent whether or not an account is found.</p></div></div></section></>;
+}
