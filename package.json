@@ -21,16 +21,17 @@
     "qrcode": "1.5.4",
     "react": "19.2.8",
     "react-dom": "19.2.8",
-    "zod": "4.1.12"
+    "zod": "4.4.3"
   },
   "devDependencies": {
-    "@types/node": "^24.0.0",
+    "@types/node": "^26.1.2",
     "@types/qrcode": "^1.5.5",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "eslint": "^9.0.0",
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "eslint": "^10.8.0",
     "eslint-config-next": "16.2.12",
-    "typescript": "^5.9.0",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vitest": "^4.0.0"
   },
   "overrides": {
